@@ -20,6 +20,22 @@ class StatementLineRuleLineAnalytic(ModelSQL, ModelView):
             Eval('context', {}).get('company', -1)),
         ])
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.analytic_account:
+            parts.append(self.analytic_account.rec_name)
+        if self.rule_line:
+            parts.append(self.rule_line.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('analytic_account.rec_name', *clause[1:]),
+            ('rule_line.rec_name', *clause[1:]),
+            ]
+
 
 class StatementLineRuleLine(metaclass=PoolMeta):
     __name__ = 'account.bank.statement.line.rule.line'
