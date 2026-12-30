@@ -5,3 +5,16 @@ msgstr "Content-Type: text/plain; charset=utf-8\n"
 msgctxt "field:account.bank.statement.line.rule.line,analytic_accounts:"
 msgid "Analytic Accounts"
 msgstr "Comptes analítics"
+
+msgctxt ""
+"field:account.bank.statement.line.rule.line.analytic,analytic_account:"
+msgid "Analytic Account"
+msgstr "Compte analític"
+
+msgctxt "field:account.bank.statement.line.rule.line.analytic,rule_line:"
+msgid "Rule Line"
+msgstr "Línia de regla"
+
+msgctxt "model:account.bank.statement.line.rule.line.analytic,string:"
+msgid "Account Bank Statement Line Rule Line Analytic"
+msgstr "Analítica de la línia de regla de l'extracte bancari"
